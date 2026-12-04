@@ -18,6 +18,7 @@ includes:
   - datasources
   - risk_exports
   - scenario_risks_exports
+  - layers_composition_exports
   - scenarios
   - assets
   - errors

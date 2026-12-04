@@ -151,4 +151,4 @@ curl "https://api.allphins.com/api/v1/assets/?page=2" \
 | Single objects: `GET /portfolios/:id/`, `GET /policies/:id/`, `GET /risks/:id/`, `GET /assets/:id/`, `GET /reports/:id/`, `GET /users/` | Not paginated |
 | Writes: `POST /portfolios/`, `POST` and `PATCH /policies/`, `POST /reports/`, token and user endpoints | Not paginated |
 
-Responses that are not paginated can be large. On a large scenario list, `layers_composition` can exceed the server's 300-second limit and fail. See [Limits](#limits).
+Responses that are not paginated can be large. On a large scenario list, `layers_composition` can exceed its size limits or the server's 300-second limit and fail: use a [layers composition export](#layers-composition-exports). See [Limits](#limits).
