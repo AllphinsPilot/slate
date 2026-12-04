@@ -270,7 +270,7 @@ curl "https://api.allphins.com/api/v1/scenario_lists/xxxxxxxx-xxxx-xxxx-xxxx-xxx
 
 This endpoint returns, for every scenario of the scenario list, one row per inward policy with a loss, and one row per outward policy.
 
-<aside class="warning">This endpoint is not paginated. It returns every row for every scenario in one response. For very large scenario lists the request can run past the 300-second server time limit and fail with a server error. It is limited to 2 requests per minute per user.</aside>
+<aside class="warning">This endpoint is not paginated. It returns every row for every scenario in one response. A scenario list with more than 500,000 rows, or more than 2,000,000 underlying inward policy entries across its outward rows, returns <code>422</code> with code <code>layers_composition_too_large</code>. Very large scenario lists can also run past the 300-second server time limit and fail with a server error. For those, use a <a href="#layers-composition-exports">layers composition export</a>. It is limited to 2 requests per minute per user.</aside>
 
 ### HTTP Request
 
