@@ -40,7 +40,7 @@ A request body larger than 128 MB returns `413` with code `request_body_too_larg
 
 Some endpoints return the whole result in one response (see [Pagination](#pagination)). On large data sets these responses can be slow and can exceed the 300-second limit:
 
-- `GET /scenario_lists/:id/layers_composition/` returns every scenario of the list. On a large scenario list it can exceed the server's 300-second limit and fail.
+- `GET /scenario_lists/:id/layers_composition/` returns every scenario of the list. Past 500,000 rows or 2,000,000 underlying inward policy entries it returns `422` with code `layers_composition_too_large`, and a large scenario list can exceed the server's 300-second limit. Use a [layers composition export](#layers-composition-exports) instead.
 - `POST /scenario_lists/:id/computeV3/` has no maximum `pageSize`. Prefer several smaller pages to one very large page.
 
 Send requests one at a time when a response is large, and wait for each response before sending the next.
